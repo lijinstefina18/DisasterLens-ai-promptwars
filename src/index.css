@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --dl-bg: #0B1220;
+  --dl-panel: #111A2E;
+  --dl-border: #24324D;
+  --dl-text: #E6EDF7;
+  --dl-text-secondary: #94A3B8;
+  --dl-accent: #22D3EE;
+  --dl-critical: #F87171;
+  --dl-warning: #FBBF24;
+  --dl-success: #4ADE80;
+  --dl-info: #60A5FA;
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-dl-bg: #0B1220;
+  --color-dl-panel: #111A2E;
+  --color-dl-border: #24324D;
+  --color-dl-text: #E6EDF7;
+  --color-dl-muted: #94A3B8;
+  --color-dl-cyan: #22D3EE;
+  --color-dl-red: #F87171;
+  --color-dl-amber: #FBBF24;
+  --color-dl-green: #4ADE80;
+  --color-dl-blue: #60A5FA;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--dl-bg);
+    color: var(--dl-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--dl-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Leaflet dark tactical overrides */
+.leaflet-container {
+  background: var(--dl-bg);
+  font-family: var(--font-sans);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--dl-panel);
+  color: var(--dl-text);
+  border: 1px solid var(--dl-border);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dl-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dl-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dl-text-secondary);
+}
